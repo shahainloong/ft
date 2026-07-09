@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  Reusable fragments: head, header, footer.
+  Icons are inlined SVG (same set the original docsify site used).
+-->
+
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${title}">SHUNHUI Machinery</title>
+  <meta name="description"
+        content="顺汇机械 — 连接全球优质商贸。为 20+ 国家客户提供一站式采购、生产、品控与物流解决方案。"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap"
+        rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" th:fragment="header(lang, active, altUrl)">
+  <div class="container nav-inner">
+
+    <!-- Chinese -->
+    <th:block th:if="${lang == 'zh'}">
+      <a class="brand" th:href="@{/zh/}"><span class="brand-mark">S</span>
+        <span class="brand-text"><b>顺汇机械</b><i>SHUNHUI MACHINERY</i></span></a>
+      <nav class="nav-links">
+        <a th:classappend="${active == 'home'} ? 'active' : ''" th:href="@{/zh/}">首页</a>
+        <a th:classappend="${active == 'products'} ? 'active' : ''" th:href="@{/zh/products}">产品中心</a>
+        <a th:classappend="${active == 'about'} ? 'active' : ''" th:href="@{/zh/about}">关于我们</a>
+        <a th:classappend="${active == 'contact'} ? 'active' : ''" th:href="@{/zh/contact}">联系我们</a>
+      </nav>
+      <div class="nav-right">
+        <a class="lang-toggle" th:href="@{${altUrl}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
+          <span class="lbl">EN</span>
+        </a>
+        <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+      </div>
+    </th:block>
+
+    <!-- English -->
+    <th:block th:if="${lang == 'en'}">
+      <a class="brand" th:href="@{/en/}"><span class="brand-mark">S</span>
+        <span class="brand-text"><b>SHUNHUI</b><i>顺汇机械 · MACHINERY</i></span></a>
+      <nav class="nav-links">
+        <a th:classappend="${active == 'home'} ? 'active' : ''" th:href="@{/en/}">Home</a>
+        <a th:classappend="${active == 'products'} ? 'active' : ''" th:href="@{/en/products}">Products</a>
+        <a th:classappend="${active == 'about'} ? 'active' : ''" th:href="@{/en/about}">About</a>
+        <a th:classappend="${active == 'contact'} ? 'active' : ''" th:href="@{/en/contact}">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <a class="lang-toggle" th:href="@{${altUrl}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
+          <span class="lbl">中文</span>
+        </a>
+        <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+      </div>
+    </th:block>
+
+  </div>
+</header>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer" th:fragment="footer(lang)">
+  <div class="container">
+
+    <!-- Chinese -->
+    <th:block th:if="${lang == 'zh'}">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" th:href="@{/zh/}"><span class="brand-mark">S</span>
+            <span class="brand-text"><b>顺汇机械</b><i>SHUNHUI MACHINERY</i></span></a>
+          <p class="foot-desc">顺汇机械 — 连接全球优质商贸。七年专注国际采购与出口，服务遍及六大洲 20+ 国家。</p>
+        </div>
+        <div class="foot-col"><h5>导航</h5>
+          <a th:href="@{/zh/}">首页</a>
+          <a th:href="@{/zh/products}">产品中心</a>
+          <a th:href="@{/zh/about}">关于我们</a>
+          <a th:href="@{/zh/contact}">联系我们</a>
+        </div>
+        <div class="foot-col"><h5>服务</h5>
+          <a th:href="@{/zh/products}">全球采购</a>
+          <a th:href="@{/zh/products}">出口物流</a>
+          <a th:href="@{/zh/products}">品质管控</a>
+          <a th:href="@{/zh/products}">OEM / ODM 定制</a>
+        </div>
+        <div class="foot-col"><h5>联系我们</h5>
+          <a th:href="@{/zh/contact}">中国 · 江苏省靖江市斜桥镇新港园区</a>
+          <a href="tel:+8613739109768">+86 137 3910 9768</a>
+          <a href="mailto:812757800@qq.com">812757800@qq.com</a>
+        </div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 顺汇机械有限公司 · 版权所有</span>
+        <div class="foot-social">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></a>
+        </div>
+      </div>
+    </th:block>
+
+    <!-- English -->
+    <th:block th:if="${lang == 'en'}">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" th:href="@{/en/}"><span class="brand-mark">S</span>
+            <span class="brand-text"><b>SHUNHUI</b><i>顺汇机械 · MACHINERY</i></span></a>
+          <p class="foot-desc">SHUNHUI Machinery — connecting quality across continents. 7 years of international sourcing &amp; export, serving 20+ countries across six continents.</p>
+        </div>
+        <div class="foot-col"><h5>Navigate</h5>
+          <a th:href="@{/en/}">Home</a>
+          <a th:href="@{/en/products}">Products</a>
+          <a th:href="@{/en/about}">About</a>
+          <a th:href="@{/en/contact}">Contact</a>
+        </div>
+        <div class="foot-col"><h5>Services</h5>
+          <a th:href="@{/en/products}">Global Sourcing</a>
+          <a th:href="@{/en/products}">Export &amp; Logistics</a>
+          <a th:href="@{/en/products}">Quality Control</a>
+          <a th:href="@{/en/products}">OEM / ODM</a>
+        </div>
+        <div class="foot-col"><h5>Get in touch</h5>
+          <a th:href="@{/en/contact}">Xingang Park, Xieqiao Town, Jingjiang, Jiangsu, China</a>
+          <a href="tel:+8613739109768">+86 137 3910 9768</a>
+          <a href="mailto:812757800@qq.com">812757800@qq.com</a>
+        </div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 SHUNHUI Machinery Co., Ltd. All rights reserved.</span>
+        <div class="foot-social">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></a>
+        </div>
+      </div>
+    </th:block>
+
+  </div>
+</footer>
+
+</html>
