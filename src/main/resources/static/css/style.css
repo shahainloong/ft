@@ -193,19 +193,19 @@ img{max-width:100%;display:block}
 .page-hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,60px);margin:0 0 16px}
 .page-hero p{color:rgba(255,255,255,.75);font-weight:300;max-width:640px;margin:0 auto;font-size:17px}
 .rich{max-width:840px}
-.markdown-section h2{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--ink);margin:0 0 20px}
-.markdown-section h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin:34px 0 12px}
-.markdown-section p{color:var(--muted);font-weight:300;font-size:16.5px;margin:0 0 18px}
-.markdown-section ul{color:var(--muted);font-weight:300;padding-left:20px}
-.markdown-section li{margin:8px 0}
-.markdown-section strong{color:var(--text);font-weight:600}
-.markdown-section a.inline{color:var(--gold);border-bottom:1px solid rgba(201,162,75,.4)}
-.markdown-section table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
-.markdown-section th{background:var(--paper-2);text-align:left;padding:14px 18px;font-weight:600;color:var(--ink);border-bottom:2px solid var(--gold)}
-.markdown-section td{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
-
-/* the following block-level headings are decorative titles, not content headings */
-.card h3, .cat h3, .cta-band h2{margin-top:0}
+/* freeform prose typography — scoped to .rich so it doesn't bleed into
+   component markup (.eyebrow, .h2, .cta-band, cards …) that also lives
+   inside <main class="markdown-section">. */
+.rich h2{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--ink);margin:0 0 20px}
+.rich h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin:34px 0 12px}
+.rich p{color:var(--muted);font-weight:300;font-size:16.5px;margin:0 0 18px}
+.rich ul{color:var(--muted);font-weight:300;padding-left:20px}
+.rich li{margin:8px 0}
+.rich strong{color:var(--text);font-weight:600}
+.rich a.inline{color:var(--gold);border-bottom:1px solid rgba(201,162,75,.4)}
+.rich table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+.rich th{background:var(--paper-2);text-align:left;padding:14px 18px;font-weight:600;color:var(--ink);border-bottom:2px solid var(--gold)}
+.rich td{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
 
 /* timeline */
 .timeline{border-left:2px solid var(--line);padding-left:34px;margin:10px 0}
