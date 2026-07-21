@@ -183,7 +183,7 @@ img{max-width:100%;display:block}
 .cta-band{background:linear-gradient(120deg,#0a1728,#123457);color:#fff;border-radius:6px;padding:70px 60px;
   display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
 .cta-band::before{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,162,75,.25),transparent 65%)}
+  pointer-events:none;background:radial-gradient(circle,rgba(201,162,75,.25),transparent 65%)}
 .cta-band h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,40px);margin:0 0 10px;position:relative;color:#fff}
 .cta-band p{margin:0;color:rgba(255,255,255,.75);font-weight:300;position:relative}
 
